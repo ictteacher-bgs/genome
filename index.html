@@ -108,7 +108,7 @@
   <div id="screen-scan" class="screen active">
     <div style="text-align:center;"><span class="stage-pill">Step 1 • Scan Profile ID</span></div>
     <div id="reader"></div>
-    <div class="status" id="cam-status">Present your GENOME001–GENOME006 QR Card to the scanner</div>
+    <div class="status" id="cam-status">Present your QR Card to the scanner</div>
     <button class="action btn-primary" id="start-btn" onclick="startScanner()">📷 Activate QR Card Scanner</button>
   </div>
 
@@ -794,7 +794,7 @@ function selectDishById(dishId, usedHumanChoice) {
 function sendToCarousel() {
   if (!chosenDish) return;
   document.getElementById("prep-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
-  document.getElementById("prep-item-name").textContent = chosenDish.name + " (ID: " + chosenDish.id + ")";
+  document.getElementById("prep-item-name").textContent = chosenDish.name;
   restartProgressBar("prep-progress");
   showScreen("screen-preparing");
 
