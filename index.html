@@ -80,20 +80,35 @@
     .btn-ghost { background: transparent; border: 1px solid #334155; color: #cbd5e1; }
     .thank-you-box { text-align: center; padding: 30px 18px; background: #064e3b33; border: 2px solid #10b981; border-radius: 18px; }
     .disclaimer { margin-top: 18px; padding-top: 12px; border-top: 1px solid #1f2937; font-size: 0.76rem; color: #64748b; text-align: center; line-height: 1.4; }
+         /* New Tagline & Statement Styles */
+    .header-tagline { font-size: 1.08rem; font-weight: 800; color: #f8fafc; margin: 6px 0 3px; }
+    .header-subtagline { font-size: 0.88rem; color: #94a3b8; margin: 0; }
+
+    .blueprint-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid #334155; }
+    .blueprint-label { font-size: 0.72rem; font-weight: 800; color: #38bdf8; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 4px; }
+    .blueprint-lead { font-size: 0.96rem; font-weight: 800; color: #f8fafc; margin: 0 0 4px; }
+    .blueprint-body { font-size: 0.84rem; color: #94a3b8; margin: 0; line-height: 1.4; }
+
+    .override-lead { display: block; font-size: 1.08rem; font-weight: 800; color: #ffffff; margin: 4px 0; }
+    .override-sub { display: block; font-size: 0.86rem; font-weight: 600; color: #fef08a; margin: 2px 0 10px; line-height: 1.35; }
+  
   </style>
 </head>
 <body>
 <div class="app">
+  <!-- 1. MAIN TAGLINE — DIRECTLY UNDER GENOME 360 -->
   <div class="header" onclick="resetToScanner()">
     <img src="logo.png" alt="Logo" class="logo" onerror="this.style.display='none'" />
-    <h1>🧬 GENOME 360</h1>
+    <h1>🧬 Nutrigenesis</h1>
+    <div class="header-tagline">Your Genes. Your Nutrition. Your Choice.</div>
+    <p class="header-subtagline">AI can recommend. Human intelligence leads.</p>
   </div>
 
   <!-- SCREEN 1: SCAN -->
   <div id="screen-scan" class="screen active">
     <div style="text-align:center;"><span class="stage-pill">Step 1 • Scan Profile ID</span></div>
     <div id="reader"></div>
-    <div class="status" id="cam-status">Present your QR Card to the scanner</div>
+    <div class="status" id="cam-status">Present your GENOME001–GENOME006 QR Card to the scanner</div>
     <button class="action btn-primary" id="start-btn" onclick="startScanner()">📷 Activate QR Card Scanner</button>
   </div>
 
@@ -115,6 +130,13 @@
       <h2 style="margin:4px 0 6px; font-size:1.3rem;" id="f-trait"></h2>
       <p style="margin:0; font-size:0.94rem; color:#cbd5e1;" id="f-desc"></p>
       <span class="tag" id="f-marker"></span>
+
+      <!-- 2. ON THE GENETIC PROFILE SCREEN -->
+      <div class="blueprint-box">
+        <div class="blueprint-label">YOUR GENETIC BLUEPRINT</div>
+        <div class="blueprint-lead">Your genes provide clues, not a complete instruction manual.</div>
+        <p class="blueprint-body">AI uses your simulated genetic profile to explore nutritional connections and identify relevant food options.</p>
+      </div>
     </div>
 
     <div class="card">
@@ -151,14 +173,23 @@
       <h2 style="margin:4px 0 6px; font-size:1.3rem;" id="c-trait"></h2>
       <p style="margin:0; font-size:0.94rem; color:#cbd5e1;" id="c-desc"></p>
       <span class="tag" id="c-marker"></span>
+
+      <!-- 2. ON THE GENETIC PROFILE SCREEN -->
+      <div class="blueprint-box">
+        <div class="blueprint-label">YOUR GENETIC BLUEPRINT</div>
+        <div class="blueprint-lead">Your genes provide clues, not a complete instruction manual.</div>
+        <p class="blueprint-body">AI uses your simulated genetic profile to explore nutritional connections and identify relevant food options.</p>
+      </div>
     </div>
 
     <div id="rec-container" class="rec-grid"></div>
 
+    <!-- 3. HUMAN CHOICE PANEL -->
     <button class="btn-override" onclick="openOverrideScreen()">
       <span class="override-title">HUMAN CHOICE</span>
-      <span class="override-sub">AI suggests up to 3 eligible dishes. You decide the final choice.</span>
-      <span class="override-cta">VIEW ALL 5 DISHES & STATUS →</span>
+      <span class="override-lead">AI Recommends. YOU Decide.</span>
+      <span class="override-sub">Your biology may influence your options. Your judgment makes the final decision.</span>
+      <span class="override-cta">VIEW ALL ELIGIBLE DISHES →</span>
     </button>
 
     <button class="action btn-ghost" onclick="showScreen('screen-filters')">← Edit Allergies or Preferences</button>
@@ -168,8 +199,8 @@
   <div id="screen-override" class="screen">
     <span class="stage-pill" style="background:#7c3aed;">Step 5 • Human Choice</span>
     <div class="override-banner">
-      <div style="font-size:1.1rem; font-weight:800; color:#fde047; margin-bottom:4px;">Select Any Safe, Eligible Dish</div>
-      <div style="font-size:0.9rem; color:#fef9c3;">Medically restricted or unverified dishes remain locked for safety.</div>
+      <div style="font-size:1.1rem; font-weight:800; color:#fde047; margin-bottom:4px;">AI Recommends. YOU Decide.</div>
+      <div style="font-size:0.9rem; color:#fef9c3;">Your biology may influence your options. Your judgment makes the final decision.</div>
     </div>
 
     <button class="btn-override" onclick="cycleSafeFood()">
@@ -224,15 +255,13 @@
       <h2 style="margin:0 0 8px; color:#34d399; font-size:1.45rem;" id="done-headline">Meal Served!</h2>
       <p style="margin:0 0 10px; font-size:1.15rem; font-weight:800; color:#f8fafc;" id="done-food"></p>
       <p style="margin:0; font-size:0.94rem; color:#cbd5e1; line-height:1.5;">
-       .<br/><strong>Always verify final ingredient labels and preparation areas.</strong>
+      <br/><strong>Always verify final ingredient labels and preparation areas.</strong>
       </p>
       <button class="action btn-primary" style="margin-top:18px;" onclick="resetToScanner()">Scan Next Visitor Card</button>
     </div>
   </div>
-
-  <div class="disclaimer">
-   
-  </div><script>
+</div>
+<script>
 const MENU_DISHES = [
   {
     id: "DISH01",
