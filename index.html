@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GENOME 360 — The Human Food Carousel</title>
+  <title>GENOME 360</title>
   <script src="jsQR.js"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -87,14 +87,13 @@
   <div class="header" onclick="resetToScanner()">
     <img src="logo.png" alt="Logo" class="logo" onerror="this.style.display='none'" />
     <h1>🧬 GENOME 360</h1>
-    <p>The Human Food Carousel • Six Profiles • Five Menu Dishes</p>
   </div>
 
   <!-- SCREEN 1: SCAN -->
   <div id="screen-scan" class="screen active">
     <div style="text-align:center;"><span class="stage-pill">Step 1 • Scan Profile ID</span></div>
     <div id="reader"></div>
-    <div class="status" id="cam-status">Present your GENOME001–GENOME006 QR Card to the scanner</div>
+    <div class="status" id="cam-status">Present your QR Card to the scanner</div>
     <button class="action btn-primary" id="start-btn" onclick="startScanner()">📷 Activate QR Card Scanner</button>
   </div>
 
@@ -158,7 +157,7 @@
 
     <button class="btn-override" onclick="openOverrideScreen()">
       <span class="override-title">HUMAN CHOICE</span>
-      <span class="override-sub">AI suggests up to 3 eligible dishes. You retain the final choice.</span>
+      <span class="override-sub">AI suggests up to 3 eligible dishes. You decide the final choice.</span>
       <span class="override-cta">VIEW ALL 5 DISHES & STATUS →</span>
     </button>
 
@@ -225,14 +224,14 @@
       <h2 style="margin:0 0 8px; color:#34d399; font-size:1.45rem;" id="done-headline">Meal Served!</h2>
       <p style="margin:0 0 10px; font-size:1.15rem; font-weight:800; color:#f8fafc;" id="done-food"></p>
       <p style="margin:0; font-size:0.94rem; color:#cbd5e1; line-height:1.5;">
-        Carousel position confirmed.<br/><strong>Always verify final ingredient labels and preparation areas.</strong>
+       .<br/><strong>Always verify final ingredient labels and preparation areas.</strong>
       </p>
       <button class="action btn-primary" style="margin-top:18px;" onclick="resetToScanner()">Scan Next Visitor Card</button>
     </div>
   </div>
 
   <div class="disclaimer">
-    GENOME 360 | Educational simulation — not real genetic testing, diagnosis, or medical nutrition advice. Genetic susceptibility is not the same as disease.
+   
   </div><script>
 const MENU_DISHES = [
   {
