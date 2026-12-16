@@ -93,6 +93,8 @@
     .override-sub { display: block; font-size: 0.86rem; font-weight: 600; color: #fef08a; margin: 2px 0 10px; line-height: 1.35; }
   </style>
 </head>
+  </style>
+</head>
 <body>
 <div class="app">
   <div class="header" onclick="resetToScanner()">
@@ -102,7 +104,7 @@
     <p class="header-subtagline">AI can recommend. Human intelligence leads.</p>
   </div>
 
-  <!-- SCREEN 1: SCAN + USER NAME INPUT -->
+  <!-- SCREEN 1: SCAN -->
   <div id="screen-scan" class="screen active">
     <div style="text-align:center;"><span class="stage-pill">Step 1 • Enter Name &amp; Scan ID</span></div>
     <div class="name-input-box">
@@ -112,7 +114,6 @@
     <div class="status" id="cam-status">Enter your name and present your QR Card to the scanner</div>
     <button class="action btn-primary" id="start-btn" onclick="startScanner()">📷 Activate QR Card Scanner</button>
   </div>
-
   <!-- SCREEN 2: ANALYZING PROFILE -->
   <div id="screen-analyzing-dna" class="screen">
     <span class="stage-pill">Step 2 • Loading Simulation</span>
