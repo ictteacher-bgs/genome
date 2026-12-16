@@ -724,7 +724,7 @@ function renderAllDishesCarousel() {
       `;
       div.onclick = () => selectDishById(item.dish.id, true);
     } else {
-      const lockBadge = item.statusType === "medical-block" ? "RESTRICTED" : "PREFERENCE";
+      const lockBadge = item.statusType === "medical-block" ? "RESTRICTED" : "EXCLUDED";
       div.innerHTML = `
         <div>
           <div style="font-size:0.76rem; color:#f87171; font-weight:800; margin-bottom:6px;">${lockBadge}</div>
@@ -787,7 +787,7 @@ function resetToScanner() {
   showScreen("screen-scan");
   document.getElementById("start-btn").style.display = "block";
   document.getElementById("reader").innerHTML = "";
-  document.getElementById("cam-status").textContent = "Present your GENOME001–GENOME006 QR Card to the scanner";
+  document.getElementById("cam-status").textContent = "Present your QR Card to the scanner";
 }
 
 window.addEventListener("load", () => {
