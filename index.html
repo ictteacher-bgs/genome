@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nutrigenesis — GENOME 360</title>
-  <script src="jsQR.js"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body { margin: 0; background: #090d16; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
@@ -29,7 +29,6 @@
     .card { background: #1e293b; border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid #334155; }
     .card.challenge { border-left: 6px solid #38bdf8; }
     .tag { display: inline-block; background: #334155; color: #cbd5e1; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; margin-top: 8px; margin-right: 6px; }
-
     .filter-group { margin-bottom: 16px; }
     .filter-group h3 { margin: 0 0 8px; font-size: 0.98rem; color: #38bdf8; }
     .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
@@ -84,22 +83,18 @@
     .thank-you-box { text-align: center; padding: 30px 18px; background: #064e3b33; border: 2px solid #10b981; border-radius: 18px; }
     .disclaimer { margin-top: 18px; padding-top: 12px; border-top: 1px solid #1f2937; font-size: 0.76rem; color: #64748b; text-align: center; line-height: 1.4; }
 
-    /* Tagline & Statement Styles */
     .header-tagline { font-size: 1.08rem; font-weight: 800; color: #f8fafc; margin: 6px 0 3px; }
     .header-subtagline { font-size: 0.88rem; color: #94a3b8; margin: 0; }
-
     .blueprint-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid #334155; }
     .blueprint-label { font-size: 0.72rem; font-weight: 800; color: #38bdf8; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 4px; }
     .blueprint-lead { font-size: 0.96rem; font-weight: 800; color: #f8fafc; margin: 0 0 4px; }
     .blueprint-body { font-size: 0.84rem; color: #94a3b8; margin: 0; line-height: 1.4; }
-
     .override-lead { display: block; font-size: 1.08rem; font-weight: 800; color: #ffffff; margin: 4px 0; }
     .override-sub { display: block; font-size: 0.86rem; font-weight: 600; color: #fef08a; margin: 2px 0 10px; line-height: 1.35; }
   </style>
 </head>
 <body>
 <div class="app">
-  <!-- 1. MAIN TAGLINE -->
   <div class="header" onclick="resetToScanner()">
     <img src="logo.png" alt="Logo" class="logo" onerror="this.style.display='none'" />
     <h1>🧬 Nutrigenesis</h1>
@@ -137,7 +132,6 @@
       <p style="margin:0; font-size:0.94rem; color:#cbd5e1;" id="f-desc"></p>
       <span class="tag" id="f-marker"></span>
 
-      <!-- 2. ON THE GENETIC PROFILE SCREEN -->
       <div class="blueprint-box">
         <div class="blueprint-label">YOUR GENETIC BLUEPRINT</div>
         <div class="blueprint-lead">Your genes provide clues, not a complete instruction manual.</div>
@@ -180,7 +174,6 @@
       <p style="margin:0; font-size:0.94rem; color:#cbd5e1;" id="c-desc"></p>
       <span class="tag" id="c-marker"></span>
 
-      <!-- 2. ON THE GENETIC PROFILE SCREEN -->
       <div class="blueprint-box">
         <div class="blueprint-label">YOUR GENETIC BLUEPRINT</div>
         <div class="blueprint-lead">Your genes provide clues, not a complete instruction manual.</div>
@@ -190,7 +183,6 @@
 
     <div id="rec-container" class="rec-grid"></div>
 
-    <!-- 3. HUMAN CHOICE PANEL -->
     <button class="btn-override" onclick="openOverrideScreen()">
       <span class="override-title">HUMAN CHOICE</span>
       <span class="override-lead" id="override-lead-user">AI Recommends. YOU Decide.</span>
@@ -261,13 +253,18 @@
       <h2 style="margin:0 0 8px; color:#34d399; font-size:1.45rem;" id="done-headline">Meal Served!</h2>
       <p style="margin:0 0 10px; font-size:1.15rem; font-weight:800; color:#f8fafc;" id="done-food"></p>
       <p style="margin:0; font-size:0.94rem; color:#cbd5e1; line-height:1.5;">
-        <br/><strong>Always verify final ingredient labels and preparation areas.</strong>
+        Carousel position confirmed.<br/><strong>Always verify final ingredient labels and preparation areas.</strong>
       </p>
       <button class="action btn-primary" style="margin-top:18px;" onclick="resetToScanner()">Scan Next Card</button>
     </div>
   </div>
 </div>
 <script>
+window.onerror = function(msg, url, line) {
+  const status = document.getElementById("cam-status");
+  if (status) status.textContent = "Script Error (line " + line + "): " + msg;
+};
+
 const MENU_DISHES = [
   {
     id: "DISH01",
@@ -355,11 +352,9 @@ const MENU_DISHES = [
     containsSpinach: true
   }
 ];
-
 const GENETIC_CARDS = {
   GENOME001: {
-    visitorName: "MAYA",
-    title: "MAYA | Lactose Explorer",
+    traitName: "Lactose Explorer",
     marker: "LCT / MCM6 regulatory region",
     visitorText: "Your simulated profile explores lactase persistence. Lactase helps digest lactose, the natural sugar in milk. Some people produce less lactase as they grow older. The dishes in this menu are designed without dairy ingredients, but always check the final recipe and preparation.",
     defaultStrictGlutenFree: false,
@@ -373,8 +368,7 @@ const GENETIC_CARDS = {
     }
   },
   GENOME002: {
-    visitorName: "ADAM",
-    title: "ADAM | Gluten / Celiac Explorer",
+    traitName: "Gluten / Celiac Explorer",
     marker: "HLA-DQ2 / HLA-DQ8 (simulated diagnosed celiac scenario)",
     visitorText: "This simulated profile represents a person living with celiac disease. Gluten can trigger an immune reaction that damages the small intestine. A strict gluten-free diet is required in this scenario. Ingredient labels and preparation areas must be checked to prevent gluten exposure.",
     defaultStrictGlutenFree: true,
@@ -388,8 +382,7 @@ const GENETIC_CARDS = {
     }
   },
   GENOME003: {
-    visitorName: "SARA",
-    title: "SARA | Taste Explorer",
+    traitName: "Taste Explorer",
     marker: "TAS2R38",
     visitorText: "Your simulated profile explores differences in bitter-taste perception. Genetic variation can influence how strongly some bitter compounds taste, but it cannot tell us exactly which foods you enjoy. Your own preferences help shape your menu.",
     defaultStrictGlutenFree: false,
@@ -403,8 +396,7 @@ const GENETIC_CARDS = {
     }
   },
   GENOME004: {
-    visitorName: "OMAR",
-    title: "OMAR | Folate Explorer",
+    traitName: "Folate Explorer",
     marker: "MTHFR (illustrative common variant rs1801133 / C677T)",
     visitorText: "Your simulated profile explores a gene involved in folate metabolism. Folate is a B vitamin needed for normal cell function, including DNA synthesis. Foods such as spinach and chickpeas naturally provide folate and can be part of a varied diet.",
     defaultStrictGlutenFree: false,
@@ -418,8 +410,7 @@ const GENETIC_CARDS = {
     }
   },
   GENOME005: {
-    visitorName: "LINA",
-    title: "LINA | Vitamin A Conversion Explorer",
+    traitName: "Vitamin A Conversion Explorer",
     marker: "BCO1 (also called BCMO1)",
     visitorText: "Your simulated profile explores how genetic differences may influence the conversion of beta-carotene from plant foods into vitamin A. Carrots and spinach contain beta-carotene. This is one part of nutrition, not a diagnosis of vitamin A deficiency.",
     defaultStrictGlutenFree: false,
@@ -433,8 +424,7 @@ const GENETIC_CARDS = {
     }
   },
   GENOME006: {
-    visitorName: "ZAYN",
-    title: "ZAYN | Omega-3 Explorer",
+    traitName: "Omega-3 Explorer",
     marker: "FADS1 / FADS2",
     visitorText: "Your simulated profile explores genes involved in fatty-acid metabolism. Salmon provides the long-chain omega-3 fats EPA and DHA. Some plant foods provide ALA, a different omega-3 fat. Your profile is an educational example, not a test of your omega-3 levels.",
     defaultStrictGlutenFree: false,
@@ -459,11 +449,11 @@ let overrideUsed = false;
 let chosenDish = null;
 
 function renderDishPhoto(dish, cssClass) {
-  return `<img src="${dish.image}" alt="${dish.name}" class="${cssClass}" onerror="this.outerHTML='<div style=\\'font-size:3.2rem; margin:8px 0;\\'>${dish.icon}</div>'" />`;
+  return '<img src="' + dish.image + '" alt="' + dish.name + '" class="' + cssClass + '" onerror="this.outerHTML=\'<div style=\\\'font-size:3.2rem; margin:8px 0;\\\'>' + dish.icon + '</div>\'" />';
 }
 
 function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
   const target = document.getElementById(id);
   if (target) target.classList.add("active");
 }
@@ -478,7 +468,7 @@ function restartProgressBar(barId) {
 
 function handleScannedText(rawText, statusEl) {
   const clean = rawText.toUpperCase().trim();
-  const found = Object.keys(GENETIC_CARDS).find(c => clean.includes(c));
+  const found = Object.keys(GENETIC_CARDS).find(function(c) { return clean.includes(c); });
   if (found) {
     stopScanner();
     statusEl.textContent = "Scanned " + found + "!";
@@ -494,14 +484,23 @@ async function startScanner() {
   const btn = document.getElementById("start-btn");
   const reader = document.getElementById("reader");
 
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    status.textContent = "Camera blocked: Open this page over https:// (GitHub Pages), not a local file.";
+    return;
+  }
+
   btn.style.display = "none";
   status.textContent = "Requesting camera access...";
 
   try {
-    videoStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
-      audio: false
-    });
+    try {
+      videoStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+    } catch (e) {
+      videoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    }
 
     reader.innerHTML = '<video id="cam-video" autoplay playsinline muted style="width:100%; display:block;"></video><canvas id="qr-canvas" style="display:none;"></canvas>';
     const video = document.getElementById("cam-video");
@@ -518,7 +517,7 @@ async function startScanner() {
 
     status.textContent = "Hold genetic identity QR card 20–30 cm from camera...";
 
-    scanLoop = setInterval(async () => {
+    scanLoop = setInterval(async function() {
       if (video.readyState !== video.HAVE_ENOUGH_DATA || video.videoWidth === 0) return;
 
       if (typeof jsQR !== "undefined") {
@@ -541,12 +540,12 @@ async function startScanner() {
           }
         } catch (e) {}
       } else if (typeof jsQR === "undefined") {
-        status.textContent = "Error: jsQR.js not loaded. Check exact filename 'jsQR.js'.";
+        status.textContent = "Error: QR decoder not loaded. Check internet connection.";
       }
     }, 250);
   } catch (err) {
     btn.style.display = "block";
-    status.textContent = "Camera error: " + err.name + " - " + err.message;
+    status.textContent = "Camera error (" + err.name + "): Allow camera permission in browser settings.";
   }
 }
 
@@ -556,7 +555,7 @@ function stopScanner() {
     scanLoop = null;
   }
   if (videoStream) {
-    videoStream.getTracks().forEach(t => t.stop());
+    videoStream.getTracks().forEach(function(t) { t.stop(); });
     videoStream = null;
   }
 }
@@ -566,23 +565,25 @@ function startDnaAnalysis(code) {
   currentCard = GENETIC_CARDS[code];
   if (!currentCard) return;
 
-  const enteredName = (document.getElementById("visitor-name-input")?.value || "").trim();
+  const inputEl = document.getElementById("visitor-name-input");
+  const enteredName = inputEl ? inputEl.value.trim() : "";
   userName = enteredName || "Visitor";
 
-  document.getElementById("analyzing-user-title").textContent = `Loading ${userName}'s Simulated Profile...`;
+  const titleEl = document.getElementById("analyzing-user-title");
+  if (titleEl) titleEl.textContent = "Loading " + userName + "'s Simulated Profile...";
+
   restartProgressBar("dna-progress");
   showScreen("screen-analyzing-dna");
 
-  setTimeout(() => {
+  setTimeout(function() {
     openFiltersScreen(code);
   }, 2500);
 }
 
 function openFiltersScreen(code) {
   currentCard = GENETIC_CARDS[code];
-  const traitOnly = currentCard.title.split("|")[1]?.trim() || currentCard.title;
-  document.getElementById("f-card-id").textContent = `${userName.toUpperCase()} • PROFILE ID: ${code}`;
-  document.getElementById("f-trait").textContent = `${userName} | ${traitOnly}`;
+  document.getElementById("f-card-id").textContent = userName.toUpperCase() + " • PROFILE ID: " + code;
+  document.getElementById("f-trait").textContent = userName + " | " + currentCard.traitName;
   document.getElementById("f-desc").textContent = currentCard.visitorText;
   document.getElementById("f-marker").textContent = "Educational Focus: " + currentCard.marker;
 
@@ -612,7 +613,7 @@ function applyFiltersAndShowMenu() {
   const noFishPref = document.getElementById("pref-no-fish").checked;
   const noBeefPref = document.getElementById("pref-no-beef").checked;
 
-  dishEvaluations = MENU_DISHES.map(dish => {
+  dishEvaluations = MENU_DISHES.map(function(dish) {
     let eligible = true;
     let statusType = "eligible";
     let lockReason = "";
@@ -640,26 +641,26 @@ function applyFiltersAndShowMenu() {
     } else if (noBroccoli && dish.containsBroccoli) {
       eligible = false;
       statusType = "preference-block";
-      lockReason = `Personal Preference: Excluded because ${userName} dislikes broccoli.`;
+      lockReason = "Personal Preference: Excluded because " + userName + " dislikes broccoli.";
     } else if (noSpinach && dish.containsSpinach) {
       eligible = false;
       statusType = "preference-block";
-      lockReason = `Personal Preference: Excluded because ${userName} dislikes spinach.`;
+      lockReason = "Personal Preference: Excluded because " + userName + " dislikes spinach.";
     } else if (noFishPref && dish.containsFish) {
       eligible = false;
       statusType = "preference-block";
-      lockReason = `Personal Preference: Excluded because ${userName} dislikes fish.`;
+      lockReason = "Personal Preference: Excluded because " + userName + " dislikes fish.";
     } else if (noBeefPref && dish.id === "DISH03") {
       eligible = false;
       statusType = "preference-block";
-      lockReason = `Personal Preference: Excluded because ${userName} dislikes beef.`;
+      lockReason = "Personal Preference: Excluded because " + userName + " dislikes beef.";
     }
 
     return {
-      dish,
-      eligible,
-      statusType,
-      lockReason,
+      dish: dish,
+      eligible: eligible,
+      statusType: statusType,
+      lockReason: lockReason,
       insightNote: currentCard.matchNotes[dish.id] || dish.nutrition
     };
   });
@@ -667,18 +668,18 @@ function applyFiltersAndShowMenu() {
   renderRecommendations();
   showScreen("screen-challenge");
 }
-
 function renderRecommendations() {
-  const traitOnly = currentCard.title.split("|")[1]?.trim() || currentCard.title;
-  document.getElementById("c-card-id").textContent = `${userName.toUpperCase()} • PROFILE ID: ${currentCardCode}`;
-  document.getElementById("c-trait").textContent = `${userName} | ${traitOnly}`;
+  document.getElementById("c-card-id").textContent = userName.toUpperCase() + " • PROFILE ID: " + currentCardCode;
+  document.getElementById("c-trait").textContent = userName + " | " + currentCard.traitName;
   document.getElementById("c-desc").textContent = currentCard.visitorText;
   document.getElementById("c-marker").textContent = "Educational Focus: " + currentCard.marker;
-  document.getElementById("override-lead-user").textContent = `AI Recommends. ${userName} Decides.`;
 
-  const eligibleList = dishEvaluations.filter(item => item.eligible);
+  const leadEl = document.getElementById("override-lead-user");
+  if (leadEl) leadEl.textContent = "AI Recommends. " + userName + " Decides.";
 
-  eligibleList.sort((a, b) => {
+  const eligibleList = dishEvaluations.filter(function(item) { return item.eligible; });
+
+  eligibleList.sort(function(a, b) {
     const idxA = currentCard.featuredIds.indexOf(a.dish.id);
     const idxB = currentCard.featuredIds.indexOf(b.dish.id);
     const rankA = idxA === -1 ? 99 : idxA;
@@ -691,128 +692,158 @@ function renderRecommendations() {
   container.innerHTML = "";
 
   if (topThree.length === 0) {
-    container.innerHTML = `
-      <div class="card" style="grid-column: 1 / -1; text-align:center; border-color:#ef4444;">
-        <strong style="color:#fca5a5;">No menu dishes passed ${userName}'s current allergy/preference filters.</strong>
-        <p style="margin:6px 0 0; font-size:0.88rem; color:#cbd5e1;">Please adjust preferences or verify kitchen gluten-free preparation.</p>
-      </div>
-    `;
+    container.innerHTML =
+      '<div class="card" style="grid-column: 1 / -1; text-align:center; border-color:#ef4444;">' +
+      '<strong style="color:#fca5a5;">No menu dishes passed ' + userName + '\'s current allergy/preference filters.</strong>' +
+      '<p style="margin:6px 0 0; font-size:0.88rem; color:#cbd5e1;">Please adjust preferences or verify kitchen gluten-free preparation.</p>' +
+      '</div>';
     return;
   }
 
-  topThree.forEach(item => {
+  topThree.forEach(function(item) {
     const isFeatured = currentCard.featuredIds.includes(item.dish.id);
     const badgeText = isFeatured ? "★ Featured Profile Match" : "✓ Safe Eligible Option";
 
     const card = document.createElement("div");
-card.className = "rec-card";
-card.innerHTML = <div> <div class="rec-badge">${badgeText}</div> ${renderDishPhoto(item.dish, "dish-photo")} <div class="rec-title">${item.dish.name}</div> <div class="rec-meta">${item.insightNote}</div> </div> <button class="btn-select-dish" onclick="selectDishById('${item.dish.id}', false)">Select This Dish →</button>;
-container.appendChild(card);
-});
+    card.className = "rec-card";
+    card.innerHTML =
+      '<div>' +
+        '<div class="rec-badge">' + badgeText + '</div>' +
+        renderDishPhoto(item.dish, "dish-photo") +
+        '<div class="rec-title">' + item.dish.name + '</div>' +
+        '<div class="rec-meta">' + item.insightNote + '</div>' +
+      '</div>' +
+      '<button class="btn-select-dish" onclick="selectDishById(\'' + item.dish.id + '\', false)">Select This Dish →</button>';
+    container.appendChild(card);
+  });
 }
+
 function openOverrideScreen() {
-overrideUsed = true;
-document.getElementById("override-banner-title").textContent = AI Recommends. ${userName} Decides.;
-const firstSafe = dishEvaluations.findIndex(e => e.eligible);
-safeCarouselIndex = firstSafe >= 0 ? firstSafe : 0;
-renderAllDishesCarousel();
-showScreen("screen-override");
+  overrideUsed = true;
+  const bannerEl = document.getElementById("override-banner-title");
+  if (bannerEl) bannerEl.textContent = "AI Recommends. " + userName + " Decides.";
+  const firstSafe = dishEvaluations.findIndex(function(e) { return e.eligible; });
+  safeCarouselIndex = firstSafe >= 0 ? firstSafe : 0;
+  renderAllDishesCarousel();
+  showScreen("screen-override");
 }
+
 function cycleSafeFood() {
-const safeIndices = dishEvaluations
-.map((e, idx) => (e.eligible ? idx : -1))
-.filter(idx => idx !== -1);
-if (safeIndices.length === 0) return;
-const currentPos = safeIndices.indexOf(safeCarouselIndex);
-const nextPos = (currentPos + 1) % safeIndices.length;
-safeCarouselIndex = safeIndices[nextPos];
-renderAllDishesCarousel();
-setTimeout(() => {
-const activeCard = document.getElementById("dish-card-" + safeCarouselIndex);
-if (activeCard) activeCard.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-}, 100);
+  const safeIndices = dishEvaluations
+    .map(function(e, idx) { return e.eligible ? idx : -1; })
+    .filter(function(idx) { return idx !== -1; });
+
+  if (safeIndices.length === 0) return;
+
+  const currentPos = safeIndices.indexOf(safeCarouselIndex);
+  const nextPos = (currentPos + 1) % safeIndices.length;
+  safeCarouselIndex = safeIndices[nextPos];
+  renderAllDishesCarousel();
+
+  setTimeout(function() {
+    const activeCard = document.getElementById("dish-card-" + safeCarouselIndex);
+    if (activeCard) activeCard.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }, 100);
 }
+
 function renderAllDishesCarousel() {
-const track = document.getElementById("all-dishes-carousel");
-track.innerHTML = "";
-dishEvaluations.forEach((item, idx) => {
-const div = document.createElement("div");
-const isLit = item.eligible && idx === safeCarouselIndex;
-div.className = "carousel-card" + (item.eligible ? (isLit ? " lit" : "") : " locked");
-div.id = "dish-card-" + idx;
-if (item.eligible) {
-div.innerHTML = `
+  const track = document.getElementById("all-dishes-carousel");
+  track.innerHTML = "";
 
-● ELIGIBLE DISH
-${renderDishPhoto(item.dish, "dish-photo")}
-${item.dish.name}
-${item.insightNote}
-Choose ${item.dish.name} →
+  dishEvaluations.forEach(function(item, idx) {
+    const div = document.createElement("div");
+    const isLit = item.eligible && idx === safeCarouselIndex;
+    div.className = "carousel-card" + (item.eligible ? (isLit ? " lit" : "") : " locked");
+    div.id = "dish-card-" + idx;
 
-; div.onclick = () => selectDishById(item.dish.id, true); } else { const lockBadge = item.statusType === "medical-block" ? "RESTRICTED" : "EXCLUDED"; div.innerHTML = 
+    if (item.eligible) {
+      div.innerHTML =
+        '<div>' +
+          '<div style="font-size:0.76rem; color:#34d399; font-weight:800; margin-bottom:6px;">● ELIGIBLE DISH</div>' +
+          renderDishPhoto(item.dish, "dish-photo") +
+          '<strong style="color:#f8fafc; font-size:1.05rem; display:block; margin:4px 0;">' + item.dish.name + '</strong>' +
+          '<p style="margin:0 0 10px; font-size:0.82rem; color:#cbd5e1; line-height:1.35;">' + item.insightNote + '</p>' +
+        '</div>' +
+        '<div style="background:#10b981; color:#090d16; padding:7px 10px; border-radius:8px; font-size:0.82rem; font-weight:800;">' +
+          'Choose ' + item.dish.name + ' →' +
+        '</div>';
+      div.onclick = function() { selectDishById(item.dish.id, true); };
+    } else {
+      const lockBadge = item.statusType === "medical-block" ? "RESTRICTED" : "EXCLUDED";
+      div.innerHTML =
+        '<div>' +
+          '<div style="font-size:0.76rem; color:#f87171; font-weight:800; margin-bottom:6px;">' + lockBadge + '</div>' +
+          renderDishPhoto(item.dish, "dish-photo") +
+          '<strong style="color:#f8fafc; font-size:1.05rem; display:block; margin:4px 0;">' + item.dish.name + '</strong>' +
+          '<p style="margin:0; font-size:0.82rem; color:#fca5a5; line-height:1.35;">' + item.lockReason + '</p>' +
+        '</div>';
+    }
 
-${lockBadge}
-${renderDishPhoto(item.dish, "dish-photo")}
-${item.dish.name}
-${item.lockReason}
-`;
+    track.appendChild(div);
+  });
 }
-track.appendChild(div);
-});
-}
+
 function selectDishById(dishId, usedHumanChoice) {
-const entry = dishEvaluations.find(e => e.dish.id === dishId && e.eligible);
-if (!entry) return;
-overrideUsed = usedHumanChoice;
-chosenDish = entry.dish;
-document.getElementById("chamber-media").innerHTML = renderDishPhoto(chosenDish, "chamber-photo");
-document.getElementById("analyzing-label").textContent = Verifying ${chosenDish.name} for ${userName}...;
-showScreen("screen-analyze-food");
-setTimeout(() => {
-document.getElementById("reveal-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
-document.getElementById("reveal-status").textContent = Safe & Eligible for ${userName}: ${chosenDish.name};
-document.getElementById("reveal-reason").textContent = entry.insightNote;
-document.getElementById("reveal-recipe").innerHTML =
-<strong>Ingredients:</strong> ${chosenDish.ingredients}<br/> +
-<strong>Nutritional Focus:</strong> ${chosenDish.nutrition}<br/> +
-<strong>Allergen / Safety Check:</strong> ${chosenDish.allergenNote};
-showScreen("screen-reveal");
-}, 2000);
+  const entry = dishEvaluations.find(function(e) { return e.dish.id === dishId && e.eligible; });
+  if (!entry) return;
+
+  overrideUsed = usedHumanChoice;
+  chosenDish = entry.dish;
+
+  document.getElementById("chamber-media").innerHTML = renderDishPhoto(chosenDish, "chamber-photo");
+  document.getElementById("analyzing-label").textContent = "Verifying " + chosenDish.name + " for " + userName + "...";
+  showScreen("screen-analyze-food");
+
+  setTimeout(function() {
+    document.getElementById("reveal-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
+    document.getElementById("reveal-status").textContent = "Safe & Eligible for " + userName + ": " + chosenDish.name;
+    document.getElementById("reveal-reason").textContent = entry.insightNote;
+    document.getElementById("reveal-recipe").innerHTML =
+      "<strong>Ingredients:</strong> " + chosenDish.ingredients + "<br/>" +
+      "<strong>Nutritional Focus:</strong> " + chosenDish.nutrition + "<br/>" +
+      "<strong>Allergen / Safety Check:</strong> " + chosenDish.allergenNote;
+    showScreen("screen-reveal");
+  }, 2000);
 }
+
 function sendToCarousel() {
-if (!chosenDish) return;
-document.getElementById("prep-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
-document.getElementById("prep-item-name").textContent = ${chosenDish.name} for ${userName};
-restartProgressBar("prep-progress");
-showScreen("screen-preparing");
-setTimeout(() => {
-showFinalConfirmation();
-}, 2500);
+  if (!chosenDish) return;
+  document.getElementById("prep-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
+  document.getElementById("prep-item-name").textContent = chosenDish.name + " for " + userName;
+  restartProgressBar("prep-progress");
+  showScreen("screen-preparing");
+
+  setTimeout(function() {
+    showFinalConfirmation();
+  }, 2500);
 }
+
 function showFinalConfirmation() {
-if (!chosenDish) return;
-document.getElementById("done-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
-document.getElementById("done-headline").textContent = overrideUsed
-? ${userName}'s Human Choice Served!
-: Meal Served for ${userName}!;
-document.getElementById("done-food").textContent = chosenDish.name;
-showScreen("screen-done");
+  if (!chosenDish) return;
+  document.getElementById("done-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
+  document.getElementById("done-headline").textContent = overrideUsed
+    ? userName + "'s Human Choice Served!"
+    : "Meal Served for " + userName + "!";
+  document.getElementById("done-food").textContent = chosenDish.name;
+  showScreen("screen-done");
 }
+
 function resetToScanner() {
-stopScanner();
-userName = "Visitor";
-const nameInput = document.getElementById("visitor-name-input");
-if (nameInput) nameInput.value = "";
-showScreen("screen-scan");
-document.getElementById("start-btn").style.display = "block";
-document.getElementById("reader").innerHTML = "";
-document.getElementById("cam-status").textContent = "Enter your name and present your QR Card to the scanner";
+  stopScanner();
+  userName = "Visitor";
+  const nameInput = document.getElementById("visitor-name-input");
+  if (nameInput) nameInput.value = "";
+  showScreen("screen-scan");
+  document.getElementById("start-btn").style.display = "block";
+  document.getElementById("reader").innerHTML = "";
+  document.getElementById("cam-status").textContent = "Enter your name and present your QR Card to the scanner";
 }
-window.addEventListener("load", () => {
-const url = decodeURIComponent(window.location.href).toUpperCase();
-const found = Object.keys(GENETIC_CARDS).find(code => url.includes(code));
-if (found) startDnaAnalysis(found);
+
+window.addEventListener("load", function() {
+  const url = decodeURIComponent(window.location.href).toUpperCase();
+  const found = Object.keys(GENETIC_CARDS).find(function(code) { return url.includes(code); });
+  if (found) startDnaAnalysis(found);
 });
-  </script>
+</script>
 </body>
 </html>
