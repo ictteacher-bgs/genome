@@ -728,6 +728,12 @@ function openOverrideScreen() {
   const firstSafe = dishEvaluations.findIndex(e => e.eligible);
   safeCarouselIndex = firstSafe >= 0 ? firstSafe : 0;
   renderAllDishesCarousel();
+  
+  // Sync motor to the starting carousel dish
+  if (window.syncMotorToSlide) {
+    window.syncMotorToSlide(safeCarouselIndex, MENU_DISHES.length);
+  }
+  
   showScreen("screen-override");
 }
 
@@ -742,6 +748,11 @@ function cycleSafeFood() {
   const nextPos = (currentPos + 1) % safeIndices.length;
   safeCarouselIndex = safeIndices[nextPos];
   renderAllDishesCarousel();
+
+  // Sync motor each time the user cycles to the next safe dish
+  if (window.syncMotorToSlide) {
+    window.syncMotorToSlide(safeCarouselIndex, MENU_DISHES.length);
+  }
 
   setTimeout(() => {
     const activeCard = document.getElementById("dish-card-" + safeCarouselIndex);
@@ -813,6 +824,13 @@ function selectDishById(dishId, usedHumanChoice) {
 
 function sendToCarousel() {
   if (!chosenDish) return;
+  
+  // Find the dish's slot index in MENU_DISHES and rotate the motor to it
+  const dishIndex = MENU_DISHES.findIndex(d => d.id === chosenDish.id);
+  if (dishIndex !== -1 && window.syncMotorToSlide) {
+    window.syncMotorToSlide(dishIndex, MENU_DISHES.length);
+  }
+
   document.getElementById("prep-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
   document.getElementById("prep-item-name").textContent = chosenDish.name;
   restartProgressBar("prep-progress");
@@ -822,6 +840,7 @@ function sendToCarousel() {
     showFinalConfirmation();
   }, 2500);
 }
+
 
 function showFinalConfirmation() {
   if (!chosenDish) return;
