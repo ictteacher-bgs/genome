@@ -728,12 +728,6 @@ function openOverrideScreen() {
   const firstSafe = dishEvaluations.findIndex(e => e.eligible);
   safeCarouselIndex = firstSafe >= 0 ? firstSafe : 0;
   renderAllDishesCarousel();
-  
-  // Sync motor to the starting carousel dish
-  if (window.syncMotorToSlide) {
-    window.syncMotorToSlide(safeCarouselIndex, MENU_DISHES.length);
-  }
-  
   showScreen("screen-override");
 }
 
@@ -748,11 +742,6 @@ function cycleSafeFood() {
   const nextPos = (currentPos + 1) % safeIndices.length;
   safeCarouselIndex = safeIndices[nextPos];
   renderAllDishesCarousel();
-
-  // Sync motor each time the user cycles to the next safe dish
-  if (window.syncMotorToSlide) {
-    window.syncMotorToSlide(safeCarouselIndex, MENU_DISHES.length);
-  }
 
   setTimeout(() => {
     const activeCard = document.getElementById("dish-card-" + safeCarouselIndex);
@@ -824,13 +813,6 @@ function selectDishById(dishId, usedHumanChoice) {
 
 function sendToCarousel() {
   if (!chosenDish) return;
-  
-  // Find the dish's slot index in MENU_DISHES and rotate the motor to it
-  const dishIndex = MENU_DISHES.findIndex(d => d.id === chosenDish.id);
-  if (dishIndex !== -1 && window.syncMotorToSlide) {
-    window.syncMotorToSlide(dishIndex, MENU_DISHES.length);
-  }
-
   document.getElementById("prep-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
   document.getElementById("prep-item-name").textContent = chosenDish.name;
   restartProgressBar("prep-progress");
@@ -840,7 +822,6 @@ function sendToCarousel() {
     showFinalConfirmation();
   }, 2500);
 }
-
 
 function showFinalConfirmation() {
   if (!chosenDish) return;
@@ -869,31 +850,6 @@ window.addEventListener("load", () => {
   const found = Object.keys(GENETIC_CARDS).find(code => url.includes(code));
   if (found) startDnaAnalysis(found);
 });
- 
-</script>
-  <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
- // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyC7u1uOxLMayOlnQYUryiiP5_FiyB_RPZw",
-  authDomain: "genome-ff42b.firebaseapp.com",
-  databaseURL: "https://genome-ff42b-default-rtdb.firebaseio.com",
-  projectId: "genome-ff42b",
-  storageBucket: "genome-ff42b.firebasestorage.app",
-  messagingSenderId: "736678772082",
-  appId: "1:736678772082:web:cb38c85247c64e12ce71eb",
-  measurementId: "G-F2CL0M454Y"
-};
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
 </script>
 </body>
 </html>
