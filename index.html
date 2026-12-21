@@ -811,17 +811,40 @@ function selectDishById(dishId, usedHumanChoice) {
   }, 2000);
 }
 
+// Replace with your exact Firebase Realtime Database URL (keep https:// and no trailing slash)
+const FIREBASE_DB_URL = "https://firebaseio.com";
+
+async function moveFirebaseCarousel(dishNumber) {
+  try {
+    await fetch(`${FIREBASE_DB_URL}/carousel.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        dish: dishNumber,
+        trigger: Math.floor(Date.now() / 1000) // Unique timestamp so repeat dishes still trigger
+      })
+    });
+    console.log("Sent Dish #" + dishNumber + " to Firebase!");
+  } catch (err) {
+    console.error("Firebase send error:", err);
+  }
+}
+
 function sendToCarousel() {
   if (!chosenDish) return;
   document.getElementById("prep-media").innerHTML = renderDishPhoto(chosenDish, "dish-photo-lg");
-  document.getElementById("prep-item-name").textContent = chosenDish.name;
+  document.getElementById("prep-item-name").textContent = `Slot #${chosenDish.num}: ${chosenDish.name}`;
   restartProgressBar("prep-progress");
   showScreen("screen-preparing");
 
+  // Send dish number (1-5) to Firebase -> ESP32 rotates automatically
+  moveFirebaseCarousel(chosenDish.num);
+
   setTimeout(() => {
     showFinalConfirmation();
-  }, 2500);
+  }, 3000);
 }
+
 
 function showFinalConfirmation() {
   if (!chosenDish) return;
